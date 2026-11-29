@@ -111,11 +111,7 @@ public class Mlp {
         for (int i = 0; i < k; i++) yOut[i] = y[H + 1][i];
     }
 
-    /**
-     * TODO (Β): ενημέρωση βαρών μετά από ένα mini-batch και μηδενισμός των παραγώγων:
-     *   w[h][i][j] -= eta * gw[h][i][j] / batchSize ;  gw[h][i][j] = 0   (όμοια b και gb)
-     * Η διαίρεση με batchSize σημαίνει ΜΕΣΟ ΟΡΟ ανά batch (προεπιλογή της ομάδας).
-     */
+    /** (Β): ενημέρωση βαρών με τον μέσο όρο των παραγώγων του batch και μηδενισμός gw, gb. */
     public void updateWeights(float eta, int batchSize) {
         float s = eta / batchSize;
         for (int h = 1; h <= H + 1; h++) {
