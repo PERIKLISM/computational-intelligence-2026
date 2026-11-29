@@ -43,10 +43,10 @@ public class Trainer {
         int maxEpochs = 20000;  // όριο ασφαλείας, για να μην τρέχει για πάντα
 
         double Eprev = totalError(net, X, T);
-        int epoch = 0;
+        int epoxi = 0;
 
         while (true) {
-            epoch = epoch + 1;
+            epoxi = epoxi + 1;
 
             // Μία εποχή = όλα τα παραδείγματα, σε ομάδες (mini-batches) των L.
             int start = 0;
@@ -62,19 +62,19 @@ public class Trainer {
 
             // Συνολικό σφάλμα στο τέλος της εποχής (υποχρεωτική εκτύπωση)
             double E = totalError(net, X, T);
-            System.out.println("Εποχή " + epoch + "  σφάλμα = " + E);
+            System.out.println("Εποχή " + epoxi + "  σφάλμα = " + E);
 
             // Τερματισμός: τουλάχιστον minEpochs εποχές ΚΑΙ πολύ μικρή αλλαγή του σφάλματος
-            double change = Math.abs(Eprev - E);
-            if (epoch >= minEpochs && change < eps) {
+            double diafora = Math.abs(Eprev - E);
+            if (epoxi >= minEpochs && diafora < eps) {
                 break;
             }
-            if (epoch >= maxEpochs) {
+            if (epoxi >= maxEpochs) {
                 System.out.println("Έφτασε το όριο των " + maxEpochs + " εποχών.");
                 break;
             }
             Eprev = E;
         }
-        return epoch;
+        return epoxi;
     }
 }

@@ -29,8 +29,8 @@ public class Backprop {
         for (int i = 0; i < net.n[out]; i++) {
             float yi = net.y[out][i];
             float error = yi - t[i];
-            float slope = net.gPrime(out, yi);
-            net.delta[out][i] = slope * error;
+            float paragogos = net.gPrime(out, yi);
+            net.delta[out][i] = paragogos * error;
         }
 
         // ---- Βήμα 3: δ των κρυφών νευρώνων, από το τελευταίο κρυφό προς το πρώτο ----
@@ -41,11 +41,11 @@ public class Backprop {
                 for (int j = 0; j < net.n[h + 1]; j++) {
                     // w[h+1][j][i] = βάρος ΑΠΟ τον νευρώνα i (επίπεδο h) ΠΡΟΣ τον νευρώνα j (επίπεδο h+1)
                     float weight = net.w[h + 1][j][i];
-                    float deltaNext = net.delta[h + 1][j];
-                    sum = sum + weight * deltaNext;
+                    float deltaEpomenou = net.delta[h + 1][j];
+                    sum = sum + weight * deltaEpomenou;
                 }
-                float slope = net.gPrime(h, net.y[h][i]);
-                net.delta[h][i] = slope * sum;
+                float paragogos = net.gPrime(h, net.y[h][i]);
+                net.delta[h][i] = paragogos * sum;
             }
         }
 
