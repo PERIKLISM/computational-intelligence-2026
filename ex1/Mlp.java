@@ -111,13 +111,19 @@ public class Mlp {
         for (int i = 0; i < k; i++) yOut[i] = y[H + 1][i];
     }
 
-    /**
-     * TODO (Β): ενημέρωση βαρών μετά από ένα mini-batch και μηδενισμός των παραγώγων:
-     *   w[h][i][j] -= eta * gw[h][i][j] / batchSize ;  gw[h][i][j] = 0   (όμοια b και gb)
-     * Η διαίρεση με batchSize σημαίνει ΜΕΣΟ ΟΡΟ ανά batch (προεπιλογή της ομάδας).
-     */
+    /** (Β): ενημέρωση βαρών με τον μέσο όρο των παραγώγων του batch και μηδενισμός gw, gb. */
     public void updateWeights(float eta, int batchSize) {
-        throw new UnsupportedOperationException("TODO (Μέλος Β): updateWeights");
+        float s = eta / batchSize;
+        for (int h = 1; h <= H + 1; h++) {
+            for (int i = 0; i < n[h]; i++) {
+                for (int j = 0; j < n[h - 1]; j++) {
+                    w[h][i][j] -= s * gw[h][i][j];
+                    gw[h][i][j] = 0f;
+                }
+                b[h][i] -= s * gb[h][i];
+                gb[h][i] = 0f;
+            }
+        }
     }
 
     /** ΕΤΟΙΜΟ: το backprop(x, d, t, K) της εκφώνησης. Η υλοποίηση είναι στο Backprop.java (Μέλος Β). */
