@@ -93,10 +93,22 @@ public class Data {
     }
 
     /**
-     * TODO (Α): γράφει μία γραμμή ανά παράδειγμα ελέγχου:  x1 x2 αληθινή_κατηγορία προβλεπόμενη_κατηγορία σωστό(1 ή 0).
+     * (Α): γράφει μία γραμμή ανά παράδειγμα ελέγχου:  x1 x2 αληθινή_κατηγορία προβλεπόμενη_κατηγορία σωστό(1 ή 0).
      * Το αρχείο διαβάζει το Plot.java.
      */
     public static void writePredictions(Mlp net, String file) {
-        throw new UnsupportedOperationException("TODO (Μέλος Α): Data.writePredictions");
+        float[] out = new float[K];
+        try (java.io.PrintWriter pw = new java.io.PrintWriter(new java.io.FileWriter(file))) {
+            for (int n = 0; n < N_TEST; n++) {
+                net.forwardPass(testX[n], D, out, K);
+                int pred = classify(out);
+                int ok = (pred == testLabel[n]) ? 1 : 0;
+                // Locale.ROOT: τελεία (όχι κόμμα) ως υποδιαστολή, για να διαβάζεται σωστά από το Plot
+                pw.println(String.format(java.util.Locale.ROOT, "%.6f %.6f %d %d %d",
+                        testX[n][0], testX[n][1], testLabel[n], pred, ok));
+            }
+        } catch (java.io.IOException e) {
+            throw new java.io.UncheckedIOException("Σφάλμα εγγραφής " + file, e);
+        }
     }
 }

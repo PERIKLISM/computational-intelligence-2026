@@ -15,16 +15,23 @@ public class PT1 {
     static final int HIDDEN_ACT = Mlp.TANH;     // Mlp.TANH ή Mlp.RELU
     static final int L = 100;                   // μέγεθος mini-batch (διαιρέτης του N = 4000)
     static final int MIN_EPOCHS = 2000;
-    static final float ETA = 0.05f;             // TODO: ρύθμιση ρυθμού μάθησης (Μέλος Β)
-    static final float EPS = 1e-3f;             // TODO: κατώφλι τερματισμού (Μέλος Β)
+    static final float ETA = 1.0f;              // ρυθμός μάθησης (ρύθμιση Μέλους Β)
+    static final float EPS = 1e-3f;             // κατώφλι τερματισμού (ρύθμιση Μέλους Β)
     static final String DATA_FILE = "../data/classification_8000.txt";
 
     public static void main(String[] args) {
-        // TODO (Α): συνδέστε τα κομμάτια:
-        //   Data.load(DATA_FILE);
-        //   Mlp net = new Mlp(D, new int[] { H1 }, K, HIDDEN_ACT);
-        //   net.initWeights(System.nanoTime());
-        //   Trainer.train(net, Data.trainX, Data.trainT, L, ETA, EPS, MIN_EPOCHS);
-        //   System.out.println("Ποσοστό επιτυχίας στο σύνολο ελέγχου: " + Data.accuracy(net) + " %");
+        int[] hidden = { H1 };
+        Data.load(DATA_FILE);
+
+        Mlp net = new Mlp(D, hidden, K, HIDDEN_ACT);
+        long seed = System.nanoTime();
+        net.initWeights(seed);
+
+        System.out.println("ΠΤ1: " + D + "-" + H1 + "-" + K + ", κρυμμένα " + (HIDDEN_ACT == Mlp.TANH ? "tanh" : "relu")
+                + ", L = " + L + ", eta = " + ETA + ", eps = " + EPS + ", seed = " + seed);
+        int epochs = Trainer.train(net, Data.trainX, Data.trainT, L, ETA, EPS, MIN_EPOCHS);
+
+        System.out.println("Εποχές: " + epochs);
+        System.out.printf("Ποσοστό επιτυχίας στο σύνολο ελέγχου: %.2f %%%n", Data.accuracy(net));
     }
 }
