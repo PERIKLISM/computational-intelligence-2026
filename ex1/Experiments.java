@@ -17,7 +17,7 @@ import java.util.Locale;
  *
  * Για ενεργοποίηση κρυμμένων TANH και RELU:
  *   ΠΤ1: H1 = 16, 32, 64, 128      ΠΤ2: H1xH2 = 8x8, 16x16, 32x32      ΠΤ3: H1xH2xH3 = 8x8x8, 16x16x16, 32x32x32
- *   (2 x 10 = 20 εκπαιδεύσεις, με L = 100). ETA, EPS, MIN_EPOCHS όπως στα ΠΤ.
+ *   (2 x 10 = 20 εκπαιδεύσεις, με L = 100). ETA (tanh) / ETA_RELU (relu), EPS, MIN_EPOCHS όπως στα ΠΤ.
  *
  * Εκτέλεση (από τον φάκελο ex1):
  *   java -Djava.awt.headless=true Experiments              όλες οι 20
@@ -105,7 +105,7 @@ public class Experiments {
 
         String header = String.format(Locale.ROOT, "%-5s %-4s %-9s %7s %12s %9s %8s",
                 "act", "pt", "arch", "epochs", "E_train", "acc_test", "time_s");
-        System.out.println("Εκπαιδεύσεις: " + todo.size() + ", L = " + PT1.L + ", eta = " + PT1.ETA
+        System.out.println("Εκπαιδεύσεις: " + todo.size() + ", L = " + PT1.L + ", eta = " + PT1.ETA + " (relu: " + PT1.ETA_RELU + ")"
                 + ", eps = " + PT1.EPS + ", min epochs = " + PT1.MIN_EPOCHS);
         System.out.println(header);
         appendResult("# " + header);
@@ -123,7 +123,8 @@ public class Experiments {
             int epochs;
             try (PrintStream log = new PrintStream(new FileOutputStream(OUT_DIR + "/log_" + c.name() + ".txt"), true, "UTF-8")) {
                 System.setOut(log);
-                epochs = Trainer.train(net, Data.trainX, Data.trainT, PT1.L, PT1.ETA, PT1.EPS, PT1.MIN_EPOCHS);
+                float eta = (c.act == Mlp.RELU) ? PT1.ETA_RELU : PT1.ETA;
+                epochs = Trainer.train(net, Data.trainX, Data.trainT, PT1.L, eta, PT1.EPS, PT1.MIN_EPOCHS);
             } catch (FileNotFoundException | java.io.UnsupportedEncodingException e) {
                 throw new RuntimeException(e);
             } finally {
